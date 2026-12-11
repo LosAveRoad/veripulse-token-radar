@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VeriPulse — Token Launch Radar</title><link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="mh">
+<div class="mh-g">
+<div class="brand" id="brand-home" role="button" tabindex="0">
+<svg class="b-mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="#3B38A8"/><path d="M6.5 13.5 L10 17 L17.5 7.5" fill="none" stroke="#FFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span class="b-name">VERIPULSE</span><span class="b-sub">TOKEN LAUNCH RADAR</span>
+</div>
+<span class="snap-meta" id="snap-meta">DefiLlama Snapshot</span>
+</div>
+<nav class="tabs" id="mode-tabs">
+<button class="tab active" data-tab="board">Pre-Token Board <span class="t-cnt" id="cnt-board">0</span></button>
+<button class="tab" data-tab="comps">Live Comps <span class="t-cnt" id="cnt-comps">0</span></button>
+<button class="tab" data-tab="audit">Universe Audit <span class="t-cnt" id="cnt-audit">758</span></button>
+</nav>
+<div class="mh-g">
+<div class="v-pill" id="verify-pill"><span class="v-dot"></span><span id="verify-text">VERIFYING</span></div>
+<button class="sb-btn" id="sandbox-toggle" type="button">Model Sandbox</button>
+</div>
+</header>
+<main class="shell">
+<section class="ev-strip" id="evidence-strip">
+<div class="panel">
+<div class="p-head"><h2>Universe Accounting</h2><span class="p-tag" id="ledger-tag">758 / 758</span></div>
+<div class="l-bar" id="ledger-bar"></div>
+<div class="l-leg" id="ledger-legend"></div>
+<p class="l-note">DefiLlama records-no-token rule: watchlist (40/40) is a floor, never a ceiling; live tokens stay strictly separated as market comps.</p>
+</div>
+<div class="panel">
+<div class="p-head"><h2>Held-Out Empirical Model Scorecard</h2><span class="p-tag">Huber 2-Level EB + L2 Logistic</span></div>
+<div class="kpi-grid" id="kpi-grid"></div>
+</div>
+</section>
+<section class="sb-panel hidden" id="sandbox-panel">
+<div class="sb-head">
+<div><strong>Live Model Refit Sandbox</strong><span class="sb-sub">Re-fits Huber 2-Level EB, 5-fold CV, walk-forward, and farmer economics live in browser</span></div>
+<div class="sb-status" id="sandbox-status">Base configuration active</div>
+</div>
+<div class="sb-grid">
+<label class="sb-f"><span>Ridge &lambda; <b id="sb-ridge-val">6.0</b></span><input id="sb-ridge" type="range" min="1" max="16" step="0.5" value="6"></label>
+<label class="sb-f"><span>Category EB &tau; <b id="sb-tau-val">10</b></span><input id="sb-tau" type="range" min="2" max="20" step="1" value="10"></label>
+<label class="sb-f"><span>Ref Capital</span><select id="sb-cap"><option value="2500">$2,500</option><option value="10000" selected>$10,000</option><option value="25000">$25,000</option><option value="50000">$50,000</option></select></label>
+<label class="sb-f"><span>TGE Pool</span><select id="sb-pool"><option value="0.05">5.0%</option><option value="0.075" selected>7.5%</option><option value="0.1">10.0%</option></select></label>
+<label class="sb-f"><span>Stress Scenario</span><select id="sb-stress"><option value="base" selected>Base Case</option><option value="tvl_drawdown_50">-50% TVL Drawdown</option><option value="bear_multiple_60">Bear Multiple (0.60x)</option></select></label>
+<div class="sb-act"><button id="sb-apply" class="btn-p" type="button">Refit Live</button><button id="sb-reset" class="btn-g" type="button">Reset</button></div>
+</div>
+</section>
+<section id="view-board">
+<div class="tb">
+<div class="tb-q"><input id="f-search" type="search" placeholder="Search protocol, slug, category, chain..."></div>
+<div class="pills" id="f-tier"><button class="pill active" data-val="all">All</button><button class="pill" data-val="watchlist">Watchlist</button><button class="pill" data-val="above_floor">Above $50M</button><button class="pill" data-val="early">Early &lt;$50M</button></div>
+<select id="f-sector" class="tb-sel"><option value="all">All Sectors</option></select>
+<select id="f-chain" class="tb-sel"><option value="all">All Chains</option></select>
+<div class="pills" id="f-verdict"><button class="pill active" data-val="all">All</button><button class="pill vf" data-val="FARM">FARM</button><button class="pill vw" data-val="WATCH">WATCH</button><button class="pill vs" data-val="SKIP">SKIP</button></div>
+<select id="f-sort" class="tb-sel"><option value="rank">Sort: Rank (Implied Cap)</option><option value="ev_usd">Sort: Risk-Adj EV</option><option value="net_ev_usd">Sort: Farmer Net EV</option><option value="usd_per_hr">Sort: Farmer $/hr</option><option value="tvl_usd">Sort: TVL</option><option value="change_7d">Sort: 7d TVL Growth</option><option value="p_token">Sort: Token Odds</option></select>
+</div>
+<div class="res-meta" id="results-meta"></div>
+<div class="t-wrap">
+<table class="tbl" id="radar-table">
+<thead><tr><th class="c-rk" data-sort="rank">#</th><th class="c-pr">Protocol &amp; Tier</th><th class="c-ct">Category &amp; Chain</th><th class="c-num" data-sort="tvl_usd">TVL</th><th class="c-num" data-sort="change_7d">7d &Delta;</th><th class="c-num" data-sort="age_days">Age</th><th class="c-val" data-sort="rank">Implied Cap (80% Band)</th><th class="c-od" data-sort="p_token">P(token)</th><th class="c-num" data-sort="ev_usd">Risk-Adj EV</th><th class="c-fm" data-sort="net_ev_usd">Farm Plan &amp; Verdict</th></tr></thead>
+<tbody id="radar-tbody"></tbody>
+</table>
+</div>
+</section>
+<section id="view-detail" class="hidden"></section>
+<section id="view-comps" class="hidden"></section>
+<section id="view-audit" class="hidden"></section>
+</main>
+<script src="../data.js"></script><script src="model.js"></script><script src="app.js"></script>
+</body>
+</html>
