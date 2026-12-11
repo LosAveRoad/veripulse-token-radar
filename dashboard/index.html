@@ -32,18 +32,18 @@
 <p class="l-note">DefiLlama records-no-token rule: watchlist (40/40) is a floor, never a ceiling; live tokens stay strictly separated as market comps.</p>
 </div>
 <div class="panel">
-<div class="p-head"><h2>Held-Out Empirical Model Scorecard</h2><span class="p-tag">Huber 2-Level EB + L2 Logistic</span></div>
+<div class="p-head"><h2>Held-Out Empirical Model Scorecard</h2><span class="p-tag">3-Level Huber EB + Rich L2 Logistic</span></div>
 <div class="kpi-grid" id="kpi-grid"></div>
 </div>
 </section>
 <section class="sb-panel hidden" id="sandbox-panel">
 <div class="sb-head">
-<div><strong>Live Model Refit Sandbox</strong><span class="sb-sub">Re-fits Huber 2-Level EB, 5-fold CV, walk-forward, and farmer economics live in browser</span></div>
+<div><strong>Live Model Refit Sandbox</strong><span class="sb-sub">Re-fits 3-Level Huber EB, 5-fold CV, walk-forward, and farmer economics live in browser</span></div>
 <div class="sb-status" id="sandbox-status">Base configuration active</div>
 </div>
 <div class="sb-grid">
 <label class="sb-f"><span>Ridge &lambda; <b id="sb-ridge-val">6.0</b></span><input id="sb-ridge" type="range" min="1" max="16" step="0.5" value="6"></label>
-<label class="sb-f"><span>Category EB &tau; <b id="sb-tau-val">10</b></span><input id="sb-tau" type="range" min="2" max="20" step="1" value="10"></label>
+<label class="sb-f"><span>Category EB &tau; <b id="sb-tau-val">6</b></span><input id="sb-tau" type="range" min="2" max="16" step="1" value="6"></label>
 <label class="sb-f"><span>Ref Capital</span><select id="sb-cap"><option value="2500">$2,500</option><option value="10000" selected>$10,000</option><option value="25000">$25,000</option><option value="50000">$50,000</option></select></label>
 <label class="sb-f"><span>TGE Pool</span><select id="sb-pool"><option value="0.05">5.0%</option><option value="0.075" selected>7.5%</option><option value="0.1">10.0%</option></select></label>
 <label class="sb-f"><span>Stress Scenario</span><select id="sb-stress"><option value="base" selected>Base Case</option><option value="tvl_drawdown_50">-50% TVL Drawdown</option><option value="bear_multiple_60">Bear Multiple (0.60x)</option></select></label>
@@ -60,9 +60,10 @@
 <select id="f-sort" class="tb-sel"><option value="rank">Sort: Rank (Implied Cap)</option><option value="ev_usd">Sort: Risk-Adj EV</option><option value="net_ev_usd">Sort: Farmer Net EV</option><option value="usd_per_hr">Sort: Farmer $/hr</option><option value="tvl_usd">Sort: TVL</option><option value="change_7d">Sort: 7d TVL Growth</option><option value="p_token">Sort: Token Odds</option></select>
 </div>
 <div class="res-meta" id="results-meta"></div>
+<div class="comp-strip" id="comp-strip"></div>
 <div class="t-wrap">
 <table class="tbl" id="radar-table">
-<thead><tr><th class="c-rk" data-sort="rank">#</th><th class="c-pr">Protocol &amp; Tier</th><th class="c-ct">Category &amp; Chain</th><th class="c-num" data-sort="tvl_usd">TVL</th><th class="c-num" data-sort="change_7d">7d &Delta;</th><th class="c-num" data-sort="age_days">Age</th><th class="c-val" data-sort="rank">Implied Cap (80% Band)</th><th class="c-od" data-sort="p_token">P(token)</th><th class="c-num" data-sort="ev_usd">Risk-Adj EV</th><th class="c-fm" data-sort="net_ev_usd">Farm Plan &amp; Verdict</th></tr></thead>
+<thead><tr><th class="c-rk" data-sort="rank">#</th><th class="c-pr">Protocol &amp; Tier</th><th class="c-ct">Category &amp; Chain</th><th class="c-num" data-sort="tvl_usd">TVL</th><th class="c-num" data-sort="change_7d">7d &Delta;</th><th class="c-num" data-sort="age_days">Age</th><th class="c-val" data-sort="rank">Implied Cap (50% Core / 80%)</th><th class="c-od" data-sort="p_token">P(token)</th><th class="c-num" data-sort="ev_usd">Risk-Adj EV</th><th class="c-fm" data-sort="net_ev_usd">Farm Plan &amp; Verdict</th></tr></thead>
 <tbody id="radar-tbody"></tbody>
 </table>
 </div>
